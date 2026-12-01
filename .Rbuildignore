@@ -10,3 +10,6 @@
 ^doc$
 ^Meta$
 ^.github/
+^\.claude$
+^CLAUDE\.md$
+^GEMINI\.md$
