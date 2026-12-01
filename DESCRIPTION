@@ -1,6 +1,6 @@
 Package: tidyREDCap
 Title: Helper Functions for Working with 'REDCap' Data
-Version: 2.1.0
+Version: 2.2.0
 Authors@R: 
     c(person(
         given = "Raymond",
@@ -65,7 +65,6 @@ Description:
     developed at Vanderbilt University.
 License: MIT + file LICENSE
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
 Imports: 
     cli,
@@ -94,3 +93,4 @@ VignetteBuilder: knitr
 URL: https://raymondbalise.github.io/tidyREDCap/
 BugReports: https://github.com/RaymondBalise/tidyREDCap/issues
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

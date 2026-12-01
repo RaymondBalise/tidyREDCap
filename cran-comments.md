@@ -1,13 +1,13 @@
 ## Test environments
-* local OS X install, R 3.6.2
-* ubuntu 14.04 (on travis-ci), R 3.6.2
-* win-builder (devel and release)
+* local macOS 27.2.1 (arm64), R 4.6.1
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 note
+0 errors | 0 warnings | 0 notes
 
-* Set version 0.2.0
-* Added make_choose_one_table() function
-* Added make_instrument() function
-* Added make_choose_all_table() function
+## Release summary
+
+This is a minor release (v2.2.0) that:
+
+* Fixes `import_instruments()` assigning wrong table names when a user lacks API export access to one or more forms/instruments.
+* Adds `check_permissions()` to summarize per-form variable access under the current API token.

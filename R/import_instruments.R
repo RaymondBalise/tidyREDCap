@@ -64,9 +64,12 @@ import_instruments <- function(url, token, drop_blank = TRUE,
       )
     )
 
+  # get this below to make sure to avoid problems if user rights blocks an 
+  #  entire table
+  
   # Get names of instruments
   form_name <- NULL
-
+  
   instrument_name <- ds_instrument |>
     pull(form_name) |>
     unique()
@@ -142,6 +145,26 @@ import_instruments <- function(url, token, drop_blank = TRUE,
       names(redcap) %in% paste0(instrument_name, "_complete")
     )
 
+  # what is in metadata but not in the actual data
+  not_exported <- 
+    setdiff(
+      instrument_name, 
+      stringr::str_remove(names(redcap)[i], "_complete$")
+    )
+  
+  # Make a vector of form/table names that are actually exported. They will be a 
+  #   `THINGY_completed` indicator variable for form/table THINGY.
+  instrument_name <- stringr::str_remove(names(redcap)[i], "_complete$")
+  
+  if (length(not_exported) > 0L) {
+    cli::cli_warn(c(
+      "These instruments are in the data dictionary but not in your export:",
+      "x" = "{.val {not_exported}}",
+      "i" = "Check your form-level Data Export rights in REDCap."
+    ))
+  }
+  
+  
   # add placeholder
   big_i <- c(0, i)
   n_instr_int <- length(big_i) - 1

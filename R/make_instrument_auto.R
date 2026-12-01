@@ -131,7 +131,7 @@ make_instrument_auto <- function(
 #'   * The print method with data.frame is broken, but works with tibble.
 #'   * Neither the `str()` nor `View()` function works.
 #'
-#' @param df
+#' @param df the dataframe name
 #'
 #' @noRd
 #'

@@ -1,3 +1,14 @@
+
+# tidyREDCap 2.2.0
+
+## Fixes/Changes
+
+* `import_instruments()` no longer uses the wrong table names when a user does not have API access to some instruments/forms.
+
+## New features
+
+* `check_permissions()` gives a summary of variables accessible with your API permissions
+
 # tidyREDCap 2.1.0 (CRAN release)
 
 ## Fixes/Changes
