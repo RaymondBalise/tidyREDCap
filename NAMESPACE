@@ -19,6 +19,7 @@ S3method(vec_ptype2,labelled.labelled)
 S3method(vec_ptype2,labelled.logical)
 S3method(vec_ptype2,logical.labelled)
 export("%>%")
+export(check_permissions)
 export(check_project_exists)
 export(drop_label)
 export(drop_labels)
@@ -30,48 +31,66 @@ export(make_instrument)
 export(make_instrument_auto)
 export(make_yes_no)
 export(make_yes_no_unknown)
-importFrom(REDCapR,redcap_metadata_read)
-importFrom(REDCapR,redcap_project_info_read)
-importFrom(REDCapR,redcap_read)
-importFrom(REDCapR,redcap_read_oneshot)
+importFrom(REDCapR,
+  redcap_metadata_read,
+  redcap_project_info_read,
+  redcap_read,
+  redcap_read_oneshot
+)
 importFrom(cli,cli_inform)
-importFrom(dplyr,across)
-importFrom(dplyr,bind_cols)
-importFrom(dplyr,case_when)
-importFrom(dplyr,if_else)
-importFrom(dplyr,mutate)
-importFrom(dplyr,pull)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(dplyr,starts_with)
-importFrom(dplyr,summarise_all)
-importFrom(janitor,adorn_pct_formatting)
-importFrom(janitor,tabyl)
+importFrom(dplyr,
+  across,
+  bind_cols,
+  case_when,
+  filter,
+  if_else,
+  mutate,
+  pull,
+  rename,
+  select,
+  starts_with,
+  summarise_all,
+  summarize
+)
+importFrom(janitor,
+  adorn_pct_formatting,
+  tabyl
+)
 importFrom(keyring,key_get)
-importFrom(labelVector,get_label)
-importFrom(labelVector,is_labelled)
-importFrom(labelVector,set_label)
+importFrom(labelVector,
+  get_label,
+  is_labelled,
+  set_label
+)
 importFrom(lifecycle,deprecate_soft)
 importFrom(magrittr,"%>%")
-importFrom(purrr,map_chr)
-importFrom(purrr,map_df)
-importFrom(purrr,map_lgl)
+importFrom(purrr,
+  map_chr,
+  map_df,
+  map_lgl
+)
 importFrom(rlang,.data)
-importFrom(stringr,fixed)
-importFrom(stringr,regex)
-importFrom(stringr,str_count)
-importFrom(stringr,str_detect)
-importFrom(stringr,str_extract)
-importFrom(stringr,str_locate)
-importFrom(stringr,str_remove)
-importFrom(stringr,str_remove_all)
-importFrom(stringr,str_replace_na)
-importFrom(stringr,str_sub)
+importFrom(stringr,
+  fixed,
+  regex,
+  str_count,
+  str_detect,
+  str_extract,
+  str_locate,
+  str_remove,
+  str_remove_all,
+  str_replace_na,
+  str_sub
+)
 importFrom(tibble,enframe)
 importFrom(tidyr,pivot_longer)
-importFrom(tidyselect,ends_with)
-importFrom(tidyselect,everything)
-importFrom(tidyselect,starts_with)
-importFrom(tidyselect,vars_select_helpers)
-importFrom(vctrs,vec_cast)
-importFrom(vctrs,vec_ptype2)
+importFrom(tidyselect,
+  ends_with,
+  everything,
+  starts_with,
+  vars_select_helpers
+)
+importFrom(vctrs,
+  vec_cast,
+  vec_ptype2
+)
