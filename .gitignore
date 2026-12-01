@@ -51,6 +51,7 @@ inst/docs/
 
 # AI
 .claude/
+.gemini/
 CLAUDE.md
 GEMINI.md
 
