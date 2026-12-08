@@ -1,0 +1,78 @@
+---
+title: "Check Export Permissions"
+output:
+  rmarkdown::html_vignette:
+    self_contained: true
+vignette: >
+  %\VignetteIndexEntry{Check Export Permissions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup, echo=FALSE}
+library(tidyREDCap)
+```
+
+```{css, echo=FALSE}
+p.caption {
+  text-align: left;
+  color: gray;
+  font-style: italic;
+}
+```
+
+
+# The Problem 
+
+When you export your data from REDCap, you may not see every variable in the project. The person who runs your REDCap project, the administrator, controls which, if any, forms you can export. They do this by adjusting the **Privileges for Viewing and Exporting Data** options in the **User Rights** section of REDCap. They can set your permission for each form. Possible values are:
+
+- **No Access** 
+- **Deidentified**: all free-form text fields will be removed, as well as any _date/time_ fields and _Identifier_ fields.
+- **Remove All Identifier Fields**
+- **Full Data Set**
+
+This same control panel allows the project administrator to limit the viewing and editing of forms. Often, we make a user role that is for statisticians/analysts. They are not allowed to see the forms in REDCap, but they can export HIPAA-safe datasets:
+
+
+![](./privileges.jpg){alt="User Privileges for Viewing and Exporting Data"}
+
+You may be wondering **which forms have data that you are allowed to export**.
+
+# The Solution
+
+The `check_permissions()` function will check the names of all the variables in the project and the names of the variables you can export, and it will tell you, for each instrument/form, what you can export. You use it like the `export_instruments()` function:
+
+```{r eval=FALSE}
+# Do not type your API token directly into your code. You can save it into the
+#   R global environment with usethis::edit_r_environ() and then look up the 
+#   value with Sys.getenv("mojito").
+
+# A better way to specify your API key is to save it in your operating system's 
+#   secure storage with the keyring package. For instructions on saving
+#   your API key, see the link below.
+
+tidyREDCap::check_permissions(
+  url = "https://redcap.miami.edu/api/", 
+  token = keyring::key_get("mojito")  
+)
+```
+
+See the [Importing from REDCap](./useAPI.html) vignette for details/information on saving your API key in a secure location.
+
+The `check_permissions()` function can be given a URL and token for a REDCap project, and it will return a table that will indicate if you have 
+**no access**, **partial**, or **access**.  
+
+After running the above code, we get a summary from each instrument in the REDCap project.
+
+![](./permission_tibble.jpg){.nostretch fig-align="center" width="85%" alt="A tibble in the console showing partial access to the screener and adverse events table and full access to randomization."}
+
+## A Bit of Weirdness
+
+If the API access to an instrument/form is set to **Deidentified** or **Remove All Identifier Fields** in REDCap, but the instrument/form _does not_ have any sensitive fields (i.e., there is no text marked as identifiers, and/or no not validated text and no dates), the function will report that you have full access to all the variables. As soon as there is a sensitive field on the form (e.g., a name field marked as an identifier), the function will report that you have partial access.

@@ -22,35 +22,42 @@
 #' @export
 #'
 ## @examples
+#' \dontrun{
+#' tidyREDCap::check_permissions(
+#'   url = "https://redcap.miami.edu/api/", 
+#'   token = keyring::key_get("mojito")  
+#' )
+#' }
 check_permissions <- function(url, token) {
   
-
-ds_meta <- redcap_metadata_read(url, token, verbose = FALSE)$data
-ds_data <- redcap_read_oneshot(url, token, verbose = FALSE)$data
-
-# Checkbox fields come back as field___code; strip the suffix to match the dictionary.
-returned_fields <-
-  colnames(ds_data) |>
-  str_remove("___.+$") |>
-  unique()
-
-ds_form_access <-
-  ds_meta |>
-  dplyr::filter(!.data$field_type %in% c("descriptive", "file")) |>
-  dplyr::mutate(returned = .data$field_name %in% returned_fields) |>
-  dplyr::summarize(
-    n_fields     = dplyr::n(),
-    n_accessible = sum(.data$returned),
-    .by          = "form_name"
-  ) |>
-  dplyr::mutate(
-    access = dplyr::case_when(
-      .data$n_accessible == 0L            ~ "No access: table/instrument is listed in metadata, no data returned",
-      .data$n_accessible < .data$n_fields ~ "Partial access: likely identifier and/or free-text fields removed",
-      .default = "Full access"
-    ),
-    access = factor(.data$access)
-  )
-
-ds_form_access
+  
+  ds_meta <- redcap_metadata_read(url, token, verbose = FALSE)$data
+  ds_data <- redcap_read_oneshot(url, token, verbose = FALSE)$data
+  
+  # Checkbox fields come back as field___code; strip the suffix to match the dictionary.
+  returned_fields <-
+    colnames(ds_data) |>
+    str_remove("___.+$") |>
+    unique()
+  
+  ds_form_access <-
+    ds_meta |>
+    dplyr::filter(!.data$field_type %in% c("descriptive", "file")) |>
+    dplyr::mutate(returned = .data$field_name %in% returned_fields) |>
+    dplyr::summarize(
+      n_fields     = dplyr::n(),
+      n_accessible = sum(.data$returned),
+      .by          = "form_name"
+    ) |>
+    dplyr::mutate(
+      access = dplyr::case_when(
+        .data$n_accessible == 0L            ~ "No access: table/instrument is listed in metadata, no data returned",
+        .data$n_accessible < .data$n_fields ~ "Partial access: “Deidentified” or “Remove All Identifier Field” permission",
+        .default = "Full access"
+      ),
+      access = factor(.data$access)
+    ) |> 
+    select(-.data$n_fields, -.data$n_accessible)
+  
+  ds_form_access
 }
