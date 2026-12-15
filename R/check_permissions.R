@@ -32,7 +32,7 @@ check_permissions <- function(url, token) {
   
   
   ds_meta <- redcap_metadata_read(url, token, verbose = FALSE)$data
-  ds_data <- redcap_read_oneshot(url, token, verbose = FALSE)$data
+  ds_data <- redcap_read_oneshot(url, token, guess_type=FALSE, verbose = FALSE)$data
   
   # Checkbox fields come back as field___code; strip the suffix to match the dictionary.
   returned_fields <-

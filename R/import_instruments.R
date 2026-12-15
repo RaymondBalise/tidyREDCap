@@ -60,7 +60,9 @@ import_instruments <- function(url, token, drop_blank = TRUE,
   ds_instrument <-
     suppressWarnings(
       suppressMessages(
-        REDCapR::redcap_metadata_read(redcap_uri = url, token = token)$data
+        REDCapR::redcap_metadata_read(
+          redcap_uri = url, token = token
+        )$data
       )
     )
 
@@ -84,7 +86,8 @@ import_instruments <- function(url, token, drop_blank = TRUE,
           redcap_uri = url,
           token = token,
           raw_or_label_headers = "label",
-          records = first_record_id
+          records = first_record_id,
+          guess_max = Inf
         )$data
       )
     )
