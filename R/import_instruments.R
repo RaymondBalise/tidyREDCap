@@ -14,6 +14,10 @@
 #'   "first dude" for one of its records this argument would be
 #'   `first_record_id = "first dude"`.
 #' @param envir The name of the environment where the tables should be saved.
+#' @param guess_max Maximum number of records to inspect when guessing column
+#'   types (defaults to `1000`, matching [REDCapR::redcap_read_oneshot()]).
+#'   Increase this value or set it to `Inf` if values in a column first appear
+#'   after 1,000 rows.
 #'
 #' @return one `data.frame` for each instrument/form in a REDCap project. By
 #'   default the datasets are saved into the global environment.
@@ -37,7 +41,8 @@
 import_instruments <- function(url, token, drop_blank = TRUE,
                                record_id = "record_id",
                                first_record_id = 1,
-                               envir = .GlobalEnv) {
+                               envir = .GlobalEnv,
+                               guess_max = 1000) {
   
   cli::cli_inform("Looking for your project.... ")
   
@@ -120,7 +125,8 @@ import_instruments <- function(url, token, drop_blank = TRUE,
         REDCapR::redcap_read_oneshot(
           redcap_uri = url,
           token = token,
-          raw_or_label = "label"
+          raw_or_label = "label",
+          guess_max = guess_max
         )$data
       )
     )
