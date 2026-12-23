@@ -10,7 +10,8 @@ import_instruments(
   drop_blank = TRUE,
   record_id = "record_id",
   first_record_id = 1,
-  envir = .GlobalEnv
+  envir = .GlobalEnv,
+  guess_max = 1000
 )
 }
 \arguments{
@@ -32,6 +33,11 @@ are using \code{dude_id} instead of \code{record_id} and \code{dude_id} has a va
 \code{first_record_id = "first dude"}.}
 
 \item{envir}{The name of the environment where the tables should be saved.}
+
+\item{guess_max}{Maximum number of records to inspect when guessing column
+types (defaults to \code{1000}, matching \code{\link[REDCapR:redcap_read_oneshot]{REDCapR::redcap_read_oneshot()}}).
+Increase this value or set it to \code{Inf} if values in a column first appear
+after 1,000 rows.}
 }
 \value{
 one \code{data.frame} for each instrument/form in a REDCap project. By
