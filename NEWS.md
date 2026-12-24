@@ -8,6 +8,7 @@
 ## New features
 
 * `check_permissions()` gives a summary of variables accessible with your API permissions
+* `import_instruments()` has a new `guess_max` argument. The default, `Inf`, uses all records to determine the column types.
 
 # tidyREDCap 2.1.0 (CRAN release)
 

@@ -97,7 +97,7 @@ test_that("import works", {
   }
 })
 
-test_that("import_instruments() passes guess_max for late non-missing values", {
+test_that("import_instruments() keeps late non-missing values by default", {
   csv_20k <- paste(
     c(
       "record_id,late_text,demographics_complete",
@@ -152,13 +152,17 @@ test_that("import_instruments() passes guess_max for late non-missing values", {
     out_env$demographics
   }
 
-  res_inf <- run_with_guess_max(guess_max = Inf)
-  expect_true("character" %in% class(res_inf$late_text))
-  expect_equal(as.character(res_inf$late_text[1006]), "hello")
+  res_default <- run_with_guess_max()
+  expect_true("character" %in% class(res_default$late_text))
+  expect_equal(as.character(res_default$late_text[1006]), "hello")
 
   res_20k <- run_with_guess_max(guess_max = 20000)
   expect_true("character" %in% class(res_20k$late_text))
   expect_equal(as.character(res_20k$late_text[1006]), "hello")
+
+  # A smaller value reaches REDCapR, which then guesses from the first rows only
+  res_1k <- run_with_guess_max(guess_max = 1000)
+  expect_false("character" %in% class(res_1k$late_text))
 })
 
 
