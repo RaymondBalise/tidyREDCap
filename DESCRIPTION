@@ -75,7 +75,7 @@ Imports:
     lifecycle,
     magrittr,
     purrr,
-    REDCapR,
+    REDCapR (>= 1.2.0),
     rlang,
     stringr,
     tibble,

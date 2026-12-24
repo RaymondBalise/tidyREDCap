@@ -97,3 +97,72 @@ test_that("import works", {
   }
 })
 
+test_that("import_instruments() keeps late non-missing values by default", {
+  csv_20k <- paste(
+    c(
+      "record_id,late_text,demographics_complete",
+      paste0(1:1005, ",,Complete"),
+      "1006,hello,Complete",
+      paste0(1007:20000, ",,Complete")
+    ),
+    collapse = "\n"
+  )
+
+  run_with_guess_max <- function(...) {
+    out_env <- new.env(parent = emptyenv())
+    testthat::local_mocked_bindings(
+      redcap_project_info_read = function(...) list(success = TRUE),
+      redcap_metadata_read = function(...) {
+        list(
+          data = tibble::tibble(
+            field_name = c("record_id", "late_text"),
+            form_name = "demographics"
+          )
+        )
+      },
+      redcap_read = function(...) {
+        list(
+          data = tibble::tibble(
+            `Record ID` = 1,
+            `Late text` = NA_character_,
+            `Complete?` = "Complete"
+          )
+        )
+      },
+      kernel_api = function(...) {
+        list(
+          success = TRUE,
+          status_code = 200L,
+          elapsed_seconds = 0.1,
+          raw_text = csv_20k,
+          regex_empty = "^$"
+        )
+      },
+      .package = "REDCapR"
+    )
+
+    suppressMessages(
+      tidyREDCap::import_instruments(
+        "https://example.org/api/",
+        "00000000000000000000000000000000",
+        envir = out_env,
+        ...
+      )
+    )
+    out_env$demographics
+  }
+
+  res_default <- run_with_guess_max()
+  expect_true("character" %in% class(res_default$late_text))
+  expect_equal(as.character(res_default$late_text[1006]), "hello")
+
+  res_20k <- run_with_guess_max(guess_max = 20000)
+  expect_true("character" %in% class(res_20k$late_text))
+  expect_equal(as.character(res_20k$late_text[1006]), "hello")
+
+  # A smaller value reaches REDCapR, which then guesses from the first rows only
+  res_1k <- run_with_guess_max(guess_max = 1000)
+  expect_false("character" %in% class(res_1k$late_text))
+})
+
+
