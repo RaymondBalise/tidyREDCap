@@ -59,6 +59,8 @@ See the [Importing from REDCap](./useAPI.html) vignette for details/information 
 
 The `import_instruments()` function can be given a URL and token for a REDCap project, like the one created above and it will return one table for each instrument in a project.  By default, the function will drop all empty records. For example, the above API call is pulling data from a REDCap project that has four instruments: Enrollment, the Nacho Craving Index (NCI), the Generalized Anxiety Disorder Assessment (GAD7), and the Hamilton Anxiety Scale (HAM-A).
 
+By default, `import_instruments()` looks at all records to guess the type of each column. This keeps values that first appear late in a sparse column. If your project is very large and has no sparse data, you can speed up the import by setting `guess_max =` to a smaller number, such as `guess_max = 1000`.
+
 After running the above code we get four tables from the REDCap project.
 
 ![](./global.jpg){alt="RStudio Global Environment pane"}
