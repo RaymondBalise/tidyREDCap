@@ -52,7 +52,7 @@ check_permissions <- function(url, token) {
     dplyr::mutate(
       access = dplyr::case_when(
         .data$n_accessible == 0L            ~ "No access: table/instrument is listed in metadata, no data returned",
-        .data$n_accessible < .data$n_fields ~ "Partial access: “Deidentified” or “Remove All Identifier Field” permission",
+        .data$n_accessible < .data$n_fields ~ "Partial access: 'Deidentified' or 'Remove All Identifier Field' permission",
         .default = "Full access"
       ),
       access = factor(.data$access)
