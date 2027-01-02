@@ -10,7 +10,8 @@ import_instruments(
   drop_blank = TRUE,
   record_id = "record_id",
   first_record_id = 1,
-  envir = .GlobalEnv
+  envir = .GlobalEnv,
+  guess_max = Inf
 )
 }
 \arguments{
@@ -32,6 +33,11 @@ are using \code{dude_id} instead of \code{record_id} and \code{dude_id} has a va
 \code{first_record_id = "first dude"}.}
 
 \item{envir}{The name of the environment where the tables should be saved.}
+
+\item{guess_max}{Maximum number of records to inspect when guessing column
+types. The default, \code{Inf}, inspects all records, so values that first
+appear late in a sparse column are kept. A smaller number, such as \code{1000},
+can speed up the import of very large projects without sparse data.}
 }
 \value{
 one \code{data.frame} for each instrument/form in a REDCap project. By
